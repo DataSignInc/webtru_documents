@@ -8,7 +8,7 @@
 サービス ID に関しては[サービス ID 一覧表](https://docs.google.com/spreadsheets/d/1z_80EI7lN1xcmuCcfgz2EVR3oxGzvcUTEpSks7hsZfI/edit)をご確認ください。
 
 ```javascript
-const api = new WebtruCmpApi((version = "1.0"));
+const api = new WebtruCmpApi("1.0");
 const serviceId = 23;
 
 api.get(serviceId);
@@ -55,7 +55,7 @@ WebtruCmpApi.FORCED_BY_SITE = 60; // 必須サービス。ユーザーに利用�
 ##### reason の使用例
 
 ```javascript
-const api = new WebtruCmpApi(version=”1.0”)
+const api = new WebtruCmpApi("1.0")
 if (api.get(23).reason == api.FORCED_BY_SITE) {
   // do something...
 }
@@ -95,7 +95,7 @@ if (api.get(23).reason == api.FORCED_BY_SITE) {
 
 ##### 使用例
 ```javascript
-const api = new WebtruCmpApi(version=”1.0”)
+const api = new WebtruCmpApi("1.0")
 api.on(WebtruCmpApi.EVENT_CMP_SAVE, function (e) {
   // do something... eg: console.log(e.detail)
 })
@@ -168,7 +168,7 @@ document.addEventListener("cmpWidget:thirdPartyReady", () => {
 
 ```javascript
 document.addEventListener("cmpWidget:thirdPartyReady", () => {
-  const api = new WebtruCmpApi(version="1.0");
+  const api = new WebtruCmpApi("1.0");
   const service = api.get(23);
   if (!api.getContext().controlsTraffic || (service && service.permitted)) {
     // ウィジェットが通信を制御していない、または同意済みなので、タグを送信する
