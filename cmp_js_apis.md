@@ -32,8 +32,6 @@ CMP が設置されているウェブサイトにおける全ての外部サー�
 
 指定したサービス ID の同意状態が取得できます。
 
-#### WebtruCmpApi.get(serviceId)
-
 ##### 引数: サービス ID Integer
 
 [サービス ID 一覧表](https://docs.google.com/spreadsheets/d/1z_80EI7lN1xcmuCcfgz2EVR3oxGzvcUTEpSks7hsZfI/edit)をご確認ください。
@@ -48,7 +46,7 @@ CMP が設置されているウェブサイトにおける全ての外部サー�
 
 ```javascript
 WebtruCmpApi.DEFAULT_OF_SITE = 20; // ユーザーがチェックボックスを触らなかった
-WebtruCmpApi.CHOSEN_BY_USERS = 40; // 明示的同意。ユーザーが選択した（チェックボックスをクリックして on/off を変えた）
+WebtruCmpApi.CHOSEN_BY_USER = 40; // 明示的同意。ユーザーが選択した（チェックボックスをクリックして on/off を変えた）
 WebtruCmpApi.FORCED_BY_SITE = 60; // 必須サービス。ユーザーに利用許可/禁止の選択許可がないサービス
 ```
 
