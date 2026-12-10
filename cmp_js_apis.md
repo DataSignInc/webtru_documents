@@ -141,3 +141,37 @@ document.addEventListener("cmpWidget:thirdPartyReady", () => {
   // do something... eg: insert script tags
 });
 ```
+
+### 通信制御の状況の取得方法
+
+#### WebtruCmpApi.getContext()
+
+ウィジェットがそのページで CSP によって通信を制御しているかを取得できます。
+
+同意状態（`get()` / `getAll()` で取得できる値）は、通信を制御しないページでも保存されています。同意状態に応じてサイト側でタグの送信を止める場合は、`controlsTraffic` が `true` のときだけ同意状態を参照してください。
+
+##### 引数: なし
+
+##### 戻り値: Object
+
+```javascript
+{ controlsTraffic: true }
+```
+
+- `controlsTraffic` `{Boolean}`: ウィジェットがそのページで CSP を挿入した場合は `true`、挿入していない場合は `false`
+  - `cmpWidget:cspInserted` イベントが発生するページでは `true` になります。
+  - 通信許可デフォルト状態で「通信制御なし」を設定している場合や、埋め込み方式で設置している場合は `false` になります。
+
+値は `cmpWidget:thirdPartyReady` イベントの発生時点で確定します。それより前に呼び出すと、CSP を挿入するページでも `false` が返ることがあります。
+
+#### 使用例
+
+```javascript
+document.addEventListener("cmpWidget:thirdPartyReady", () => {
+  const api = new WebtruCmpApi(version="1.0");
+  const service = api.get(23);
+  if (!api.getContext().controlsTraffic || (service && service.permitted)) {
+    // ウィジェットが通信を制御していない、または同意済みなので、タグを送信する
+  }
+});
+```
